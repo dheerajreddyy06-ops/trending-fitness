@@ -49,6 +49,7 @@ export default function Navbar({ onOpenTourModal, currentPage = 'home', onNaviga
 
   const handleLinkClick = (e, link) => {
     e.preventDefault();
+    const wasDrawerOpen = mobileMenuOpen;
     setMobileMenuOpen(false);
 
     if (link.isPage) {
@@ -57,7 +58,11 @@ export default function Navbar({ onOpenTourModal, currentPage = 'home', onNaviga
     }
 
     if (onScrollTo) {
-      onScrollTo(link.id);
+      if (wasDrawerOpen) {
+        setTimeout(() => onScrollTo(link.id), 45);
+      } else {
+        onScrollTo(link.id);
+      }
     }
   };
 
@@ -85,11 +90,11 @@ export default function Navbar({ onOpenTourModal, currentPage = 'home', onNaviga
           <div className="w-7 h-7 rounded-lg bg-black text-[#D7FF36] flex items-center justify-center font-black text-xs italic tracking-tighter shadow-sm shrink-0">
             TF
           </div>
-          <div className="flex flex-col leading-none">
-            <span className="font-display font-black text-base tracking-tight text-[#080808] uppercase italic leading-none">
+          <div className="flex flex-col leading-none min-w-0">
+            <span className="font-display font-black text-sm sm:text-base tracking-tight text-[#080808] uppercase italic leading-none whitespace-nowrap">
               TRENDING FITNESS
             </span>
-            <span className="font-sans text-[10px] uppercase tracking-[0.18em] font-extrabold text-[#080808]/80 mt-0.5">
+            <span className="font-sans text-[9px] sm:text-[10px] uppercase tracking-[0.16em] font-extrabold text-[#080808]/80 mt-0.5 whitespace-nowrap">
               TRAINING CLUB
             </span>
           </div>
@@ -155,11 +160,11 @@ export default function Navbar({ onOpenTourModal, currentPage = 'home', onNaviga
         isOpen={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
         labelledBy={drawerTitleId}
-        className="tf-drawer w-full max-w-sm h-full max-h-none m-0 ml-auto p-6 sm:p-8 bg-[#080808] text-white border-l border-white/15 rounded-none shadow-2xl"
+        className="tf-drawer p-5 sm:p-8 bg-[#080808] text-white border-l border-white/15 rounded-none shadow-2xl"
       >
-        <div id="mobile-nav-drawer" className="flex flex-col justify-between h-full">
+        <div id="mobile-nav-drawer" className="flex flex-col justify-between min-h-full gap-6">
           <div>
-            <div className="flex items-center justify-between pb-6 border-b border-white/15">
+            <div className="flex items-center justify-between pb-5 border-b border-white/15">
               <span
                 id={drawerTitleId}
                 className="font-display font-black text-2xl tracking-tight text-[#D7FF36] uppercase italic"
@@ -169,14 +174,14 @@ export default function Navbar({ onOpenTourModal, currentPage = 'home', onNaviga
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-11 h-11 rounded-full border border-white/20 text-white hover:bg-white/10 flex items-center justify-center transition-colors"
+                className="w-11 h-11 rounded-full border border-white/20 text-white hover:bg-white/10 flex items-center justify-center transition-colors shrink-0"
                 aria-label="Close navigation menu"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <nav className="mt-6 flex flex-col gap-2" aria-label="Mobile navigation">
+            <nav className="mt-5 flex flex-col gap-1.5" aria-label="Mobile navigation">
               {navLinks.map((link) => {
                 const isActive = link.isPage
                   ? currentPage === link.id
@@ -188,7 +193,7 @@ export default function Navbar({ onOpenTourModal, currentPage = 'home', onNaviga
                     href={link.href}
                     onClick={(e) => handleLinkClick(e, link)}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`text-sm font-extrabold uppercase tracking-wider transition-all flex items-center justify-between py-3.5 px-4 rounded-xl ${
+                    className={`text-sm font-extrabold uppercase tracking-wider transition-colors flex items-center justify-between py-3 px-4 rounded-xl ${
                       isActive
                         ? 'bg-[#D7FF36] text-[#080808]'
                         : 'text-white/85 hover:text-white hover:bg-white/10'
@@ -202,19 +207,44 @@ export default function Navbar({ onOpenTourModal, currentPage = 'home', onNaviga
             </nav>
           </div>
 
-          <div className="pt-6 border-t border-white/15 space-y-4">
+          <div className="pt-5 border-t border-white/15 space-y-3">
             <button
               type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenTourModal('Membership Enrollment');
               }}
-              className="w-full py-4 rounded-full font-black text-sm uppercase tracking-wider bg-[#D7FF36] hover:bg-white text-[#080808] shadow-md transition-colors flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-full font-black text-sm uppercase tracking-wider bg-[#D7FF36] hover:bg-white text-[#080808] shadow-md transition-colors flex items-center justify-center gap-2"
             >
               <span>JOIN NOW</span>
               <ArrowUpRight className="w-4 h-4" />
             </button>
-            <p className="text-xs text-center tracking-wider uppercase font-semibold text-white/70">
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenTourModal('Schedule Club Tour & Consultation');
+                }}
+                className="py-3 px-3 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <Calendar className="w-3.5 h-3.5 text-[#D7FF36] shrink-0" aria-hidden="true" />
+                <span>Book Tour</span>
+              </button>
+              <a
+                href={`https://wa.me/${CLUB_INFO.whatsappRaw}?text=${encodeURIComponent('Hello Coach Akshay, I would like to join Trending Fitness.')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-3 px-3 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-white text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <MessageCircle className="w-3.5 h-3.5 text-[#D7FF36] shrink-0" aria-hidden="true" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
+
+            <p className="text-xs text-center tracking-wider uppercase font-semibold text-white/70 pt-1">
               Moinabad, Telangana • 2nd Floor, Rajput Haveli
             </p>
           </div>
