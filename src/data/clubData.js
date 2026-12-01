@@ -7,6 +7,8 @@ export const CLUB_INFO = {
   whatsapp: "+91 7032939819",
   whatsappRaw: "917032939819",
   email: "angallaakshay@gmail.com",
+  instagram: "https://www.instagram.com/akshay_trending_fitness?knvt=ZTQzd2tnaXRqdWM1",
+  instagramHandle: "@akshay_trending_fitness",
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Trending+Fitness+Rajput+Haveli+Chevella+Road+Moinabad+Telangana+500075",
   hours: {
     weekdays: "05:00 — 22:30",

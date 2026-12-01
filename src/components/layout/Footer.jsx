@@ -1,5 +1,5 @@
 import React, { useState, useId } from 'react';
-import { ArrowUpRight, MapPin, Phone, Mail, Clock, Check, X, Shield } from 'lucide-react';
+import { ArrowUpRight, MapPin, Phone, Mail, Clock, Check, X, Shield, Instagram } from 'lucide-react';
 import { CLUB_INFO } from '../../data/clubData';
 import NativeDialog from '../ui/NativeDialog';
 import { submitInquiry, hasInquiryWebhook, buildMailtoUrl } from '../../utils/inquiryTransport';
@@ -144,6 +144,19 @@ export default function Footer({ onOpenTourModal, onNavigate, onScrollTo }) {
                   className="font-medium text-white/85 hover:text-[#D7FF36] transition-colors"
                 >
                   Coach Email: {CLUB_INFO.email}
+                </a>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <Instagram className="w-4 h-4 shrink-0 text-[#D7FF36]" aria-hidden="true" />
+                <a
+                  href={CLUB_INFO.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-white/90 hover:text-[#D7FF36] transition-colors inline-flex items-center gap-1.5"
+                  aria-label="Follow Trending Fitness on Instagram (@akshay_trending_fitness)"
+                >
+                  <span>Instagram: {CLUB_INFO.instagramHandle}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#D7FF36]" aria-hidden="true" />
                 </a>
               </div>
             </div>
