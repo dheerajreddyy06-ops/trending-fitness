@@ -1,0 +1,225 @@
+import React, { useState, useEffect, useId } from 'react';
+import { X, ArrowUpRight, Menu, Calendar, MessageCircle } from 'lucide-react';
+import { CLUB_INFO } from '../../data/clubData';
+import NativeDialog from '../ui/NativeDialog';
+
+export default function Navbar({ onOpenTourModal, currentPage = 'home', onNavigate, onScrollTo }) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
+  const drawerTitleId = useId();
+
+  useEffect(() => {
+    if (currentPage !== 'home') {
+      setActiveSection(currentPage);
+      return;
+    }
+
+    const sectionIds = ['philosophy', 'facilities', 'schedule', 'membership', 'transformations'];
+
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + 160;
+      let current = 'home';
+
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el) {
+          const top = el.offsetTop;
+          const height = el.offsetHeight;
+          if (scrollPosition >= top && scrollPosition < top + height) {
+            current = id;
+          }
+        }
+      }
+      setActiveSection(current);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [currentPage]);
+
+  const navLinks = [
+    { name: 'Home', href: '/', id: 'home', isPage: true },
+    { name: 'Programs', href: '/#schedule', id: 'schedule', isPage: false },
+    { name: 'Facilities', href: '/#facilities', id: 'facilities', isPage: false },
+    { name: 'Membership', href: '/#membership', id: 'membership', isPage: false },
+    { name: 'Transformations', href: '/transformations', id: 'transformations', isPage: true },
+    { name: 'About Coach', href: '/about-trainer', id: 'about-trainer', isPage: true },
+  ];
+
+  const handleLinkClick = (e, link) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+
+    if (link.isPage) {
+      if (onNavigate) onNavigate(link.id);
+      return;
+    }
+
+    if (onScrollTo) {
+      onScrollTo(link.id);
+    }
+  };
+
+  return (
+    <>
+      <header className="navbar">
+        {/* Left: Book Tour Quick Action Button */}
+        <button
+          type="button"
+          onClick={() => onOpenTourModal('Schedule Club Tour & Consultation')}
+          className="search-icon"
+          aria-label="Book a club tour"
+          title="Book a Club Tour"
+        >
+          <Calendar className="w-4 h-4" aria-hidden="true" />
+        </button>
+
+        {/* Brand: Neon-Lime Rounded Badge */}
+        <a
+          href="/"
+          onClick={(e) => handleLinkClick(e, { id: 'home', isPage: true })}
+          className="brand-badge"
+          aria-label="Trending Fitness Home"
+        >
+          <div className="w-7 h-7 rounded-lg bg-black text-[#D7FF36] flex items-center justify-center font-black text-xs italic tracking-tighter shadow-sm shrink-0">
+            TF
+          </div>
+          <div className="flex flex-col leading-none">
+            <span className="font-display font-black text-base tracking-tight text-[#080808] uppercase italic leading-none">
+              TRENDING FITNESS
+            </span>
+            <span className="font-sans text-[10px] uppercase tracking-[0.18em] font-extrabold text-[#080808]/80 mt-0.5">
+              TRAINING CLUB
+            </span>
+          </div>
+        </a>
+
+        {/* Center: Navigation Capsule Dock (Desktop) */}
+        <nav className="navigation" aria-label="Main navigation">
+          {navLinks.map((link) => {
+            const isActive = link.isPage
+              ? currentPage === link.id
+              : currentPage === 'home' && activeSection === link.id;
+
+            return (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={(e) => handleLinkClick(e, link)}
+                className={isActive ? 'active' : ''}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {link.name}
+              </a>
+            );
+          })}
+        </nav>
+
+        {/* Right: Nav Actions */}
+        <div className="nav-actions">
+          <a
+            href={`https://wa.me/${CLUB_INFO.whatsappRaw}?text=${encodeURIComponent('Hello Coach Akshay, I would like to join Trending Fitness.')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="profile-icon"
+            aria-label="Message Coach Akshay on WhatsApp"
+            title="Message on WhatsApp"
+          >
+            <MessageCircle className="w-4 h-4" aria-hidden="true" />
+          </a>
+
+          <button
+            type="button"
+            onClick={() => onOpenTourModal('Membership Enrollment')}
+            className="join-button"
+          >
+            JOIN NOW
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(true)}
+            className="mobile-menu-toggle"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-drawer"
+            aria-label="Open navigation menu"
+          >
+            <Menu className="w-5 h-5" aria-hidden="true" />
+          </button>
+        </div>
+      </header>
+
+      {/* Accessible Native Top-Layer Mobile Navigation Drawer */}
+      <NativeDialog
+        isOpen={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+        labelledBy={drawerTitleId}
+        className="tf-drawer w-full max-w-sm h-full max-h-none m-0 ml-auto p-6 sm:p-8 bg-[#080808] text-white border-l border-white/15 rounded-none shadow-2xl"
+      >
+        <div id="mobile-nav-drawer" className="flex flex-col justify-between h-full">
+          <div>
+            <div className="flex items-center justify-between pb-6 border-b border-white/15">
+              <span
+                id={drawerTitleId}
+                className="font-display font-black text-2xl tracking-tight text-[#D7FF36] uppercase italic"
+              >
+                TRENDING FITNESS
+              </span>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-11 h-11 rounded-full border border-white/20 text-white hover:bg-white/10 flex items-center justify-center transition-colors"
+                aria-label="Close navigation menu"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <nav className="mt-6 flex flex-col gap-2" aria-label="Mobile navigation">
+              {navLinks.map((link) => {
+                const isActive = link.isPage
+                  ? currentPage === link.id
+                  : currentPage === 'home' && activeSection === link.id;
+
+                return (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    onClick={(e) => handleLinkClick(e, link)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`text-sm font-extrabold uppercase tracking-wider transition-all flex items-center justify-between py-3.5 px-4 rounded-xl ${
+                      isActive
+                        ? 'bg-[#D7FF36] text-[#080808]'
+                        : 'text-white/85 hover:text-white hover:bg-white/10'
+                    }`}
+                  >
+                    <span>{link.name}</span>
+                    <ArrowUpRight className="w-4 h-4 shrink-0" />
+                  </a>
+                );
+              })}
+            </nav>
+          </div>
+
+          <div className="pt-6 border-t border-white/15 space-y-4">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenTourModal('Membership Enrollment');
+              }}
+              className="w-full py-4 rounded-full font-black text-sm uppercase tracking-wider bg-[#D7FF36] hover:bg-white text-[#080808] shadow-md transition-colors flex items-center justify-center gap-2"
+            >
+              <span>JOIN NOW</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </button>
+            <p className="text-xs text-center tracking-wider uppercase font-semibold text-white/70">
+              Moinabad, Telangana • 2nd Floor, Rajput Haveli
+            </p>
+          </div>
+        </div>
+      </NativeDialog>
+    </>
+  );
+}

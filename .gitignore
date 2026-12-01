@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Production build output
+dist/
+
+# Environment & secret files
+.env
+.env.*
+*.pem
+*.key
+*.crt
+
+# Editor, OS & backup/temporary files
+.DS_Store
+Thumbs.db
+*.log
+*.bak
+*.old
+*.tmp
+*.sql
+*.zip
+.vscode/
+.idea/
