@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useRef, useCallback, lazy, Suspense } from 'react';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import Hero from './components/sections/Hero';
@@ -52,9 +52,12 @@ function resolvePageFromLocation() {
 }
 
 function LazyPageShell({ onMounted, children }) {
+  const onMountedRef = useRef(onMounted);
+  onMountedRef.current = onMounted;
+
   useEffect(() => {
-    onMounted();
-  }, [onMounted]);
+    onMountedRef.current?.();
+  }, []);
 
   return children;
 }
@@ -63,6 +66,9 @@ export default function App() {
   const siteRef = useRef(null);
   const [currentPage, setCurrentPage] = useState(resolvePageFromLocation);
   const [motionRevision, setMotionRevision] = useState(0);
+  const handleLazyMounted = useCallback(() => {
+    setMotionRevision((r) => r + 1);
+  }, []);
 
   const [tourModalOpen, setTourModalOpen] = useState(false);
   const [hasLoadedTourModal, setHasLoadedTourModal] = useState(false);
@@ -231,7 +237,7 @@ export default function App() {
                 </div>
               }
             >
-              <LazyPageShell onMounted={() => setMotionRevision((r) => r + 1)}>
+              <LazyPageShell onMounted={handleLazyMounted}>
                 <TransformationsPage
                   onOpenTourModal={(interest) => handleOpenTour(interest || 'Client Transformation Inquiry')}
                   onNavigate={handleNavigate}
@@ -248,7 +254,7 @@ export default function App() {
                 </div>
               }
             >
-              <LazyPageShell onMounted={() => setMotionRevision((r) => r + 1)}>
+              <LazyPageShell onMounted={handleLazyMounted}>
                 <AboutTrainerPage
                   onOpenTourModal={(interest) => handleOpenTour(interest || '1:1 Consultation with Coach Akshay')}
                   onNavigate={handleNavigate}

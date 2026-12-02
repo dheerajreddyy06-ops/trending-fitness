@@ -92,7 +92,7 @@ export default function Hero({ onOpenTourModal, onScrollTo, onNavigate }) {
             alt="Trending Fitness athlete training with battle ropes"
             width="1200"
             height="802"
-            fetchPriority="high"
+            fetchpriority="high"
             decoding="sync"
           />
         </div>

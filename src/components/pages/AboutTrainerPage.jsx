@@ -8,7 +8,7 @@ export default function AboutTrainerPage({ onOpenTourModal, onNavigate }) {
   return (
     <div className="pt-28 pb-20 bg-[#080808] text-white min-h-screen">
       {/* SECTION 1: TRAINER HERO */}
-      <section className="relative py-20 md:py-28 overflow-hidden bg-[#080808] border-b border-white/10">
+      <section className="relative pt-4 pb-16 md:pt-8 md:pb-24 overflow-hidden bg-[#080808] border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             
@@ -35,7 +35,7 @@ export default function AboutTrainerPage({ onOpenTourModal, onNavigate }) {
                     href={CLUB_INFO.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#D7FF36] font-bold hover:underline inline-flex items-center gap-0.5"
+                    className="text-[#D7FF36] font-bold hover:underline inline-flex items-center gap-0.5 min-h-8 py-1.5 px-1.5"
                   >
                     <span>Directions</span>
                     <ArrowUpRight className="w-3 h-3" />

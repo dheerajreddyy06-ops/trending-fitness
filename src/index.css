@@ -210,6 +210,14 @@
     overscroll-behavior: contain;
   }
 
+  html:has(dialog.tf-dialog[open]),
+  html.tf-dialog-open,
+  html:has(dialog.tf-dialog[open]) body,
+  html.tf-dialog-open body {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
   /* Accessible Brand-Consistent Comparison Range Slider */
   input[type="range"].tf-slider {
     --slider-track-size: 0.45rem;

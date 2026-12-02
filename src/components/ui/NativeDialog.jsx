@@ -1,9 +1,23 @@
 import React, { useEffect, useRef } from 'react';
 
+let activeModalCount = 0;
+
+function lockDocumentScroll() {
+  activeModalCount += 1;
+  document.documentElement.classList.add('tf-dialog-open');
+}
+
+function unlockDocumentScroll() {
+  activeModalCount = Math.max(0, activeModalCount - 1);
+  if (activeModalCount === 0) {
+    document.documentElement.classList.remove('tf-dialog-open');
+  }
+}
+
 /**
  * Accessible top-layer modal primitive backed by native HTML <dialog>.
- * Manages .showModal(), closedby="any", Escape cancel interception, and
- * pointerdown/pointerup backdrop dismissal for Safari parity.
+ * Manages .showModal(), closedby="any", Escape cancel interception,
+ * background scroll locking, and pointerdown/pointerup backdrop dismissal.
  */
 export default function NativeDialog({
   isOpen,
@@ -18,7 +32,7 @@ export default function NativeDialog({
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (!dialog) return;
+    if (!dialog) return undefined;
 
     dialog.setAttribute('closedby', 'any');
 
@@ -30,9 +44,16 @@ export default function NativeDialog({
           dialog.setAttribute('open', '');
         }
       }
-    } else if (dialog.open) {
+      lockDocumentScroll();
+      return () => {
+        unlockDocumentScroll();
+      };
+    }
+
+    if (dialog.open) {
       dialog.close();
     }
+    return undefined;
   }, [isOpen]);
 
   const handleClose = () => {

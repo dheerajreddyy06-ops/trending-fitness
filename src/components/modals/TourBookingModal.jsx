@@ -252,10 +252,10 @@ export default function TourBookingModal({
                 </span>
                 <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
               </button>
-              <div className="mt-3 flex justify-center">
+              <div className="mt-2 flex justify-center">
                 <a
                   href={buildMailtoUrl(emailSubject, getEmailBody())}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#D7FF36] hover:underline"
+                  className="inline-flex items-center gap-1.5 min-h-8 py-1.5 px-2 text-xs font-bold text-[#D7FF36] hover:underline"
                 >
                   <Mail className="w-3.5 h-3.5" />
                   <span>Prefer email? Send via Email App</span>

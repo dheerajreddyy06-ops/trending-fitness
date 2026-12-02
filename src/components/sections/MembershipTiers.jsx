@@ -32,6 +32,8 @@ export default function MembershipTiers({ onApplyMembership }) {
           <img
             src={OFFICIAL_PRICING_POSTER}
             alt="Official Tariff Poster"
+            width="733"
+            height="1100"
             loading="lazy"
             decoding="async"
             className="max-h-[75vh] w-auto object-contain rounded-xl"
@@ -184,6 +186,8 @@ export default function MembershipTiers({ onApplyMembership }) {
                 <img
                   src={OFFICIAL_PRICING_POSTER}
                   alt="Official Trending Fitness Membership Flyer"
+                  width="733"
+                  height="1100"
                   loading="lazy"
                   decoding="async"
                   className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500"

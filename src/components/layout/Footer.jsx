@@ -107,16 +107,16 @@ export default function Footer({ onOpenTourModal, onNavigate, onScrollTo }) {
               An uncompromising athletic training club combining competitive strength biomechanics, dedicated coaching under Coach Akshay, and structured conditioning.
             </p>
 
-            <div className="space-y-3 pt-2 text-xs">
+            <div className="space-y-2 pt-2 text-xs">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-[#D7FF36]" aria-hidden="true" />
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   <span className="font-medium text-white/90 leading-snug block">{CLUB_INFO.address}</span>
                   <a
                     href={CLUB_INFO.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#D7FF36] hover:underline"
+                    className="inline-flex items-center gap-1 min-h-8 py-1.5 text-xs font-bold text-[#D7FF36] hover:underline"
                   >
                     <span>Open in Google Maps</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -129,7 +129,7 @@ export default function Footer({ onOpenTourModal, onNavigate, onScrollTo }) {
                   href={`https://wa.me/${CLUB_INFO.whatsappRaw}?text=${encodeURIComponent('Hello Coach Akshay, I would like to enquire about membership at Trending Fitness.')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold text-white hover:text-[#D7FF36] transition-colors flex flex-wrap items-center gap-2"
+                  className="font-bold text-white hover:text-[#D7FF36] transition-colors inline-flex flex-wrap items-center gap-2 min-h-8 py-1"
                 >
                   <span>Coach Mobile: {CLUB_INFO.phone}</span>
                   <span className="text-[11px] uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#D7FF36]/15 text-[#D7FF36] border border-[#D7FF36]/35 font-extrabold">
@@ -141,7 +141,7 @@ export default function Footer({ onOpenTourModal, onNavigate, onScrollTo }) {
                 <Mail className="w-4 h-4 shrink-0 text-[#D7FF36]" aria-hidden="true" />
                 <a
                   href={`mailto:${CLUB_INFO.email}?subject=${encodeURIComponent('Trending Fitness Inquiry')}`}
-                  className="font-medium text-white/85 hover:text-[#D7FF36] transition-colors"
+                  className="font-medium text-white/85 hover:text-[#D7FF36] transition-colors inline-flex items-center min-h-8 py-1.5"
                 >
                   Coach Email: {CLUB_INFO.email}
                 </a>
@@ -152,7 +152,7 @@ export default function Footer({ onOpenTourModal, onNavigate, onScrollTo }) {
                   href={CLUB_INFO.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold text-white/90 hover:text-[#D7FF36] transition-colors inline-flex items-center gap-1.5"
+                  className="font-bold text-white/90 hover:text-[#D7FF36] transition-colors inline-flex items-center gap-1.5 min-h-8 py-1.5"
                   aria-label="Follow Trending Fitness on Instagram (@akshay_trending_fitness)"
                 >
                   <span>Instagram: {CLUB_INFO.instagramHandle}</span>
@@ -167,12 +167,12 @@ export default function Footer({ onOpenTourModal, onNavigate, onScrollTo }) {
             <h2 className="font-display font-black text-sm uppercase tracking-widest text-white">
               Special Pages
             </h2>
-            <ul className="space-y-2.5 font-medium text-xs text-white/75">
+            <ul className="space-y-1 font-medium text-xs text-white/75">
               <li>
                 <button
                   type="button"
                   onClick={() => handleNavClick('transformations')}
-                  className="hover:text-white transition-colors text-left font-bold flex items-center gap-1.5 text-[#D7FF36] py-1"
+                  className="hover:text-white transition-colors text-left font-bold inline-flex items-center gap-1.5 text-[#D7FF36] min-h-8 py-1.5"
                 >
                   <span>Client Transformations</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -182,24 +182,24 @@ export default function Footer({ onOpenTourModal, onNavigate, onScrollTo }) {
                 <button
                   type="button"
                   onClick={() => handleNavClick('about-trainer')}
-                  className="hover:text-white transition-colors text-left font-bold flex items-center gap-1.5 text-[#D7FF36] py-1"
+                  className="hover:text-white transition-colors text-left font-bold inline-flex items-center gap-1.5 text-[#D7FF36] min-h-8 py-1.5"
                 >
                   <span>Meet Coach Akshay</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => handleSectionClick('facilities')} className="hover:text-white transition-colors text-left py-1">
+                <button type="button" onClick={() => handleSectionClick('facilities')} className="hover:text-white transition-colors text-left inline-flex items-center min-h-8 py-1.5">
                   Strength Floor
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => handleSectionClick('facilities')} className="hover:text-white transition-colors text-left py-1">
+                <button type="button" onClick={() => handleSectionClick('facilities')} className="hover:text-white transition-colors text-left inline-flex items-center min-h-8 py-1.5">
                   Conditioning Deck
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => handleSectionClick('schedule')} className="hover:text-white transition-colors text-left py-1">
+                <button type="button" onClick={() => handleSectionClick('schedule')} className="hover:text-white transition-colors text-left inline-flex items-center min-h-8 py-1.5">
                   Small-Group Clinics
                 </button>
               </li>
@@ -211,24 +211,24 @@ export default function Footer({ onOpenTourModal, onNavigate, onScrollTo }) {
             <h2 className="font-display font-black text-sm uppercase tracking-widest text-white">
               Privileges
             </h2>
-            <ul className="space-y-2.5 font-medium text-xs text-white/75">
+            <ul className="space-y-1 font-medium text-xs text-white/75">
               <li>
-                <button type="button" onClick={() => handleSectionClick('membership')} className="hover:text-white transition-colors text-left py-1">
+                <button type="button" onClick={() => handleSectionClick('membership')} className="hover:text-white transition-colors text-left inline-flex items-center min-h-8 py-1.5">
                   Club Access (from ₹2,000)
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => handleSectionClick('membership')} className="hover:text-white transition-colors text-left py-1">
+                <button type="button" onClick={() => handleSectionClick('membership')} className="hover:text-white transition-colors text-left inline-flex items-center min-h-8 py-1.5">
                   Personal Training (₹7,000)
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => handleSectionClick('membership')} className="hover:text-white transition-colors text-left py-1">
+                <button type="button" onClick={() => handleSectionClick('membership')} className="hover:text-white transition-colors text-left inline-flex items-center min-h-8 py-1.5">
                   Quarterly &amp; Semi-Annual
                 </button>
               </li>
               <li>
-                <button type="button" onClick={() => onOpenTourModal('Schedule Private Tour')} className="hover:text-white transition-colors text-left py-1">
+                <button type="button" onClick={() => onOpenTourModal('Schedule Private Tour')} className="hover:text-white transition-colors text-left inline-flex items-center min-h-8 py-1.5">
                   Schedule Private Tour
                 </button>
               </li>
@@ -237,7 +237,7 @@ export default function Footer({ onOpenTourModal, onNavigate, onScrollTo }) {
                   href={`https://wa.me/${CLUB_INFO.whatsappRaw}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors font-bold flex items-center gap-1 text-[#D7FF36] py-1"
+                  className="hover:text-white transition-colors font-bold inline-flex items-center gap-1 text-[#D7FF36] min-h-8 py-1.5"
                 >
                   <span>Direct WhatsApp Desk</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -332,21 +332,21 @@ export default function Footer({ onOpenTourModal, onNavigate, onScrollTo }) {
             <button
               type="button"
               onClick={() => setActivePolicyKey('privacy')}
-              className="hover:text-[#D7FF36] underline-offset-4 hover:underline transition-colors py-1"
+              className="hover:text-[#D7FF36] underline-offset-4 hover:underline transition-colors min-h-8 py-1.5 inline-flex items-center"
             >
               Privacy Policy
             </button>
             <button
               type="button"
               onClick={() => setActivePolicyKey('terms')}
-              className="hover:text-[#D7FF36] underline-offset-4 hover:underline transition-colors py-1"
+              className="hover:text-[#D7FF36] underline-offset-4 hover:underline transition-colors min-h-8 py-1.5 inline-flex items-center"
             >
               Member Terms of Charter
             </button>
             <button
               type="button"
               onClick={() => setActivePolicyKey('medical')}
-              className="hover:text-[#D7FF36] underline-offset-4 hover:underline transition-colors py-1"
+              className="hover:text-[#D7FF36] underline-offset-4 hover:underline transition-colors min-h-8 py-1.5 inline-flex items-center"
             >
               Health &amp; Medical Disclaimer
             </button>
