@@ -149,10 +149,10 @@ function setupHomeHeroMotion(root, isDesktop) {
     if (heroImg) {
       gsap.fromTo(
         heroImg,
-        { scale: 1, yPercent: -3 },
+        { scale: 1, yPercent: 0 },
         {
-          scale: 1.09,
-          yPercent: 6,
+          scale: 1.06,
+          yPercent: 4,
           ease: 'none',
           scrollTrigger: {
             trigger: hero,

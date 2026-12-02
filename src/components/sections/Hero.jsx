@@ -64,7 +64,7 @@ export default function Hero({ onOpenTourModal, onScrollTo, onNavigate }) {
                   <Award className="w-4 h-4 text-[#080808] shrink-0" aria-hidden="true" />
                   <span>COACH AKSHAY • 10+ YRS</span>
                 </div>
-                <span className="text-xs font-bold tracking-wide text-[#080808]/85 group-hover:underline">
+                <span className="text-xs font-bold tracking-wide text-[#080808]/85 group-hover:underline whitespace-nowrap">
                   14+ Member Transformations ↗
                 </span>
               </div>
@@ -85,15 +85,15 @@ export default function Hero({ onOpenTourModal, onScrollTo, onNavigate }) {
           <span className="play-icon" aria-hidden="true">▶</span>
         </button>
 
-        {/* Right Column: Dominant High-Impact Gym Floor Hero Image */}
+        {/* Right Column: Dominant Widescreen 3:2 Gym Floor Showcase */}
         <div className="hero-image">
           <img
             src="/images/hero-strength-floor.webp"
-            srcSet="/images/hero-strength-mobile.webp 520w, /images/hero-strength-floor.webp 720w"
-            sizes="(max-width: 900px) 92vw, 48vw"
-            alt="Trending Fitness strength floor featuring 45-degree leg press, bench, and athletic wall murals"
-            width="720"
-            height="680"
+            srcSet="/images/hero-strength-mobile.webp 570w, /images/hero-strength-floor.webp 840w"
+            sizes="(max-width: 900px) 92vw, 51vw"
+            alt="Trending Fitness strength floor featuring plate-loaded leg press, strength murals, and barbell stations"
+            width="840"
+            height="560"
             fetchpriority="high"
             loading="eager"
             decoding="async"
