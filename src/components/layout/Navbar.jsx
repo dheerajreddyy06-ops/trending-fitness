@@ -11,31 +11,64 @@ export default function Navbar({ onOpenTourModal, currentPage = 'home', onNaviga
   useEffect(() => {
     if (currentPage !== 'home') {
       setActiveSection(currentPage);
-      return;
+      return undefined;
     }
 
     const sectionIds = ['philosophy', 'facilities', 'schedule', 'membership', 'transformations'];
+    const observedEls = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+    const visibleRatios = new Map();
+    let rafId = 0;
 
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 160;
-      let current = 'home';
-
-      for (const id of sectionIds) {
-        const el = document.getElementById(id);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            current = id;
-          }
-        }
+    const updateTopSection = () => {
+      rafId = 0;
+      if (window.scrollY < 180) {
+        setActiveSection((prev) => (prev === 'home' ? prev : 'home'));
       }
-      setActiveSection(current);
     };
 
+    const handleScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateTopSection);
+      }
+    };
+
+    const observer =
+      typeof IntersectionObserver !== 'undefined' && observedEls.length
+        ? new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                visibleRatios.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+              }
+              if (window.scrollY < 180) {
+                setActiveSection((prev) => (prev === 'home' ? prev : 'home'));
+                return;
+              }
+              let bestId = '';
+              let bestRatio = 0;
+              for (const id of sectionIds) {
+                const ratio = visibleRatios.get(id) || 0;
+                if (ratio > bestRatio) {
+                  bestRatio = ratio;
+                  bestId = id;
+                }
+              }
+              if (bestId) {
+                setActiveSection((prev) => (prev === bestId ? prev : bestId));
+              }
+            },
+            { rootMargin: '-18% 0px -55% 0px', threshold: [0, 0.15, 0.35, 0.6] }
+          )
+        : null;
+
+    observedEls.forEach((el) => observer?.observe(el));
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    updateTopSection();
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      observer?.disconnect();
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, [currentPage]);
 
   const navLinks = [

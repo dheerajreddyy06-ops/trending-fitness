@@ -90,11 +90,11 @@ export default function AboutTrainerPage({ onOpenTourModal, onNavigate }) {
                   width="815"
                   height="1000"
                   decoding="async"
-                  className="w-full h-full object-cover object-top filter contrast-105"
+                  className="w-full h-full object-cover object-top"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-70" />
 
-                <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-[#141518]/95 backdrop-blur-md border border-white/15 shadow-xl">
+                <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-[#141518]/95 border border-white/15 shadow-xl">
                   <div className="text-xs font-extrabold uppercase tracking-wider text-[#D7FF36]">
                     Founder &amp; Lead Coach
                   </div>

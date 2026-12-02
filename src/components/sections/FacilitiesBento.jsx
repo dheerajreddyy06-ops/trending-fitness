@@ -91,16 +91,18 @@ export default function FacilitiesBento({ onOpenTourModal }) {
               onClick={() => setSelectedFacility(facility)}
               aria-label={`Inspect ${facility.title} zone photo`}
             >
-              {/* Background Image with dark luxury gradients */}
-              <div className="absolute inset-0 z-0 overflow-hidden">
+              {/* Background Image with dark luxury gradients (no GPU filter/backdrop-blur passes on iOS scroll) */}
+              <div className="absolute inset-0 z-0 overflow-hidden bg-[#080808]">
                 <img
                   src={facility.image}
                   alt={facility.title}
+                  width="1200"
+                  height="800"
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover object-center filter brightness-75 group-hover:scale-105 group-hover:brightness-90 transition-all duration-700 ease-out"
+                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/75 to-[#080808]/20" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/80 to-[#080808]/35" />
               </div>
 
               {/* Floating Top Badge */}
@@ -108,7 +110,7 @@ export default function FacilitiesBento({ onOpenTourModal }) {
                 <span className="px-3.5 py-1.5 rounded-full bg-[#D7FF36] text-[#080808] text-xs font-black tracking-wider uppercase shadow-md">
                   {facility.badge}
                 </span>
-                <span className="p-2 rounded-full bg-black/60 backdrop-blur-md text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <span className="p-2 rounded-full bg-black/75 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <Maximize2 className="w-3.5 h-3.5 text-white" />
                 </span>
               </div>
@@ -130,7 +132,7 @@ export default function FacilitiesBento({ onOpenTourModal }) {
                   {facility.specs.map((spec, sIdx) => (
                     <span
                       key={sIdx}
-                      className="px-2.5 py-1 rounded-md bg-white/10 backdrop-blur-md border border-white/20 text-xs text-white uppercase tracking-wider font-bold"
+                      className="px-2.5 py-1 rounded-md bg-black/70 border border-white/25 text-xs text-white uppercase tracking-wider font-bold"
                     >
                       {spec}
                     </span>

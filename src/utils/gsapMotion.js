@@ -2,6 +2,8 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
+// Prevent iOS Safari dynamic address bar resize from triggering synchronous ScrollTrigger refreshes mid-scroll
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 /**
  * Initialize scoped GSAP + ScrollTrigger motion choreography on existing
@@ -18,8 +20,8 @@ export function initSiteMotion(containerElement, currentPage = 'home') {
 
     mm.add(
       {
-        isDesktop: '(min-width: 1024px) and (prefers-reduced-motion: no-preference)',
-        isTabletMobile: '(max-width: 1023px) and (prefers-reduced-motion: no-preference)',
+        isDesktop: '(min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+        isTabletMobile: '(max-width: 1023px) and (prefers-reduced-motion: no-preference), (hover: none) and (prefers-reduced-motion: no-preference)',
         reduceMotion: '(prefers-reduced-motion: reduce)',
       },
       (context) => {

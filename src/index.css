@@ -133,11 +133,17 @@
     background-color: var(--surface-canvas);
     color: var(--text-primary);
     font-family: var(--font-body);
-    overflow-x: hidden;
+    overflow-x: clip;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+  }
+
+  /* Isolate section layout & style updates during long-page WebKit scrolls */
+  main > section,
+  footer {
+    contain: layout style;
   }
 
   /* High-Contrast Accessible Focus Indicators (WCAG 2.2 AA >= 3:1) */
@@ -1050,9 +1056,17 @@ p, blockquote {
   box-shadow: var(--shadow-card-hover);
 }
 
-/* Reveal card expand/zoom affordances on keyboard focus & touch devices */
+/* Elevate card expand/zoom affordances on keyboard focus & touch devices; disable sticky/glass backdrop blur on touch iOS/mobile to eliminate scroll raster jank */
 .group:focus-within .group-hover\:opacity-100 {
   opacity: 1;
+}
+
+@media (hover: none), (max-width: 1119px) {
+  .navbar.is-scrolled {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(8, 8, 8, 0.96);
+  }
 }
 
 @media (hover: none) {
