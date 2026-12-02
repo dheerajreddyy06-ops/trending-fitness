@@ -673,7 +673,7 @@ p, blockquote {
   max-width: 1600px;
   min-height: clamp(620px, 78vh, 800px);
   display: flex;
-  align-items: center;
+  align-items: stretch;
 }
 
 /* =================================
@@ -683,7 +683,8 @@ p, blockquote {
   position: relative;
   z-index: 2;
   width: 52%;
-  height: 100%;
+  align-self: stretch;
+  padding-top: clamp(28px, 6vh, 64px);
   display: flex;
   flex-direction: column;
 }
@@ -692,7 +693,7 @@ p, blockquote {
   max-width: 580px;
   position: relative;
   z-index: 2;
-  padding-top: clamp(12px, 2vh, 24px);
+  padding-top: clamp(8px, 1.5vh, 18px);
 }
 
 .headline-group h1 {
@@ -709,7 +710,7 @@ p, blockquote {
 /* Unified Sub-Content Block */
 .hero-subcontent {
   position: absolute;
-  top: clamp(20px, 3.5vh, 52px);
+  top: clamp(36px, 7vh, 76px);
   left: clamp(225px, 22vw, 360px);
   width: clamp(200px, 18.5vw, 285px);
   display: flex;
@@ -1087,8 +1088,19 @@ textarea::placeholder {
   }
 
   .hero-subcontent {
-    left: clamp(190px, 21vw, 250px);
-    width: clamp(185px, 20vw, 230px);
+    left: clamp(190px, 21vw, 245px);
+    width: clamp(195px, 20.5vw, 240px);
+  }
+}
+
+@media (max-width: 1119px) {
+  .navigation {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: grid;
+    place-items: center;
   }
 }
 

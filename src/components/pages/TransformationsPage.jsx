@@ -90,7 +90,7 @@ export default function TransformationsPage({ onOpenTourModal, onNavigate }) {
             </div>
 
             {/* Category Filter Pills */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none" role="group" aria-label="Filter transformations by category">
+            <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter transformations by category">
               {categories.map((cat) => (
                 <button
                   type="button"

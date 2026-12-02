@@ -98,9 +98,9 @@ export default function FacilitiesBento({ onOpenTourModal }) {
                   alt={facility.title}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover object-center filter brightness-90 group-hover:scale-105 group-hover:brightness-95 transition-all duration-700 ease-out"
+                  className="w-full h-full object-cover object-center filter brightness-75 group-hover:scale-105 group-hover:brightness-90 transition-all duration-700 ease-out"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/60 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/75 to-[#080808]/20" />
               </div>
 
               {/* Floating Top Badge */}

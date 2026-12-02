@@ -36,15 +36,17 @@ export default function ScheduleExplorer({ onBookClass }) {
         {/* Filter Controls */}
         <div className="space-y-6 mb-12">
           {/* Day Selector */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+          <div className="flex flex-wrap items-center gap-2 pb-1">
             {days.map((day) => (
               <button
+                type="button"
                 key={day}
                 onClick={() => setSelectedDay(day)}
-                className={`px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 whitespace-nowrap ${
+                aria-pressed={selectedDay === day}
+                className={`px-4 sm:px-5 py-2.5 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 whitespace-nowrap ${
                   selectedDay === day
-                    ? 'bg-[#D7FF36] text-[#080808] shadow-md scale-105'
-                    : 'bg-[#141518] text-white/70 hover:text-white hover:bg-white/10 border border-white/10'
+                    ? 'bg-[#D7FF36] text-[#080808] shadow-md'
+                    : 'bg-[#141518] text-white/75 hover:text-white hover:bg-white/10 border border-white/10'
                 }`}
               >
                 {day}
@@ -53,19 +55,21 @@ export default function ScheduleExplorer({ onBookClass }) {
           </div>
 
           {/* Type Selector */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-white/10">
+          <div className="flex flex-wrap items-center gap-2 pb-3 border-b border-white/10">
             <div className="text-xs uppercase tracking-widest text-[#D7FF36] font-black mr-2 flex items-center gap-1.5">
-              <Filter className="w-3.5 h-3.5" />
+              <Filter className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Discipline:</span>
             </div>
             {types.map((type) => (
               <button
+                type="button"
                 key={type}
                 onClick={() => setSelectedType(type)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all duration-200 ${
+                aria-pressed={selectedType === type}
+                className={`px-3.5 py-1.5 min-h-8 rounded-lg text-xs font-bold transition-all duration-200 ${
                   selectedType === type
                     ? 'bg-white text-[#080808] shadow-sm'
-                    : 'text-white/60 hover:text-white hover:bg-white/5'
+                    : 'text-white/70 hover:text-white hover:bg-white/5'
                 }`}
               >
                 {type}
@@ -102,19 +106,17 @@ export default function ScheduleExplorer({ onBookClass }) {
                           </span>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-4 text-xs text-white/60 font-medium">
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-white/75 font-medium">
                           <span className="flex items-center gap-1.5 font-bold text-white">
-                            <User className="w-3.5 h-3.5 text-[#D7FF36]" />
+                            <User className="w-3.5 h-3.5 text-[#D7FF36]" aria-hidden="true" />
                             {session.instructor}
                           </span>
-                          <span>•</span>
                           <span className="flex items-center gap-1.5">
-                            <MapPin className="w-3.5 h-3.5 text-white/40" />
+                            <MapPin className="w-3.5 h-3.5 text-white/50" aria-hidden="true" />
                             {session.room}
                           </span>
-                          <span>•</span>
-                          <span className="flex items-center gap-1 text-white/60">
-                            <Flame className="w-3.5 h-3.5 text-[#D7FF36]" />
+                          <span className="flex items-center gap-1 text-white/75">
+                            <Flame className="w-3.5 h-3.5 text-[#D7FF36]" aria-hidden="true" />
                             Intensity: {session.intensity}
                           </span>
                         </div>
@@ -122,7 +124,7 @@ export default function ScheduleExplorer({ onBookClass }) {
                     </div>
 
                     {/* Booking Trigger & Availability */}
-                    <div className="flex items-center justify-between md:justify-end gap-6 pt-4 md:pt-0 border-t md:border-t-0 border-white/10">
+                    <div className="flex items-center justify-between md:justify-end gap-4 sm:gap-6 pt-4 md:pt-0 border-t md:border-t-0 border-white/10">
                       <span
                         className={`text-xs font-bold tracking-wide ${
                           isFull ? 'text-amber-400' : 'text-[#D7FF36]'
@@ -135,7 +137,7 @@ export default function ScheduleExplorer({ onBookClass }) {
                         type="button"
                         onClick={() => onBookClass(session)}
                         disabled={isFull}
-                        className={`px-6 py-3 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-1.5 ${
+                        className={`px-5 sm:px-6 py-3 rounded-full text-xs font-black uppercase tracking-wider transition-all duration-300 flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
                           isFull
                             ? 'bg-white/10 text-white/50 cursor-not-allowed'
                             : 'bg-[#D7FF36] hover:bg-white text-[#080808] shadow-md'

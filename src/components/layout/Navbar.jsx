@@ -47,6 +47,15 @@ export default function Navbar({ onOpenTourModal, currentPage = 'home', onNaviga
     { name: 'About Coach', href: '/about-trainer', id: 'about-trainer', isPage: true },
   ];
 
+  const isNavLinkActive = (link) => {
+    if (link.id === 'home') {
+      return currentPage === 'home' && activeSection === 'home';
+    }
+    return link.isPage
+      ? currentPage === link.id
+      : currentPage === 'home' && activeSection === link.id;
+  };
+
   const handleLinkClick = (e, link) => {
     e.preventDefault();
     const wasDrawerOpen = mobileMenuOpen;
@@ -103,9 +112,7 @@ export default function Navbar({ onOpenTourModal, currentPage = 'home', onNaviga
         {/* Center: Navigation Capsule Dock (Desktop) */}
         <nav className="navigation" aria-label="Main navigation">
           {navLinks.map((link) => {
-            const isActive = link.isPage
-              ? currentPage === link.id
-              : currentPage === 'home' && activeSection === link.id;
+            const isActive = isNavLinkActive(link);
 
             return (
               <a
@@ -183,9 +190,7 @@ export default function Navbar({ onOpenTourModal, currentPage = 'home', onNaviga
 
             <nav className="mt-5 flex flex-col gap-1.5" aria-label="Mobile navigation">
               {navLinks.map((link) => {
-                const isActive = link.isPage
-                  ? currentPage === link.id
-                  : currentPage === 'home' && activeSection === link.id;
+                const isActive = isNavLinkActive(link);
 
                 return (
                   <a

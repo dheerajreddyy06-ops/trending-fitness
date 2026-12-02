@@ -3,6 +3,15 @@ import { X, Check, ArrowUpRight, Mail } from 'lucide-react';
 import NativeDialog from '../ui/NativeDialog';
 import { submitInquiry, hasInquiryWebhook, buildWhatsappUrl, buildMailtoUrl } from '../../utils/inquiryTransport';
 
+const PRESET_INTEREST_OPTIONS = [
+  { value: 'Private Tour & Walkthrough', label: 'Private Tour & Floor Walkthrough' },
+  { value: '1:1 Consultation with Coach Akshay', label: '1:1 Consultation with Coach Akshay' },
+  { value: 'Annual Membership (₹14,000)', label: 'Annual Membership Privilege (₹14,000)' },
+  { value: '6-Month Signature Membership (₹7,200)', label: '6-Month Signature Membership (₹7,200)' },
+  { value: 'Personal Training Roster (₹7,000/mo)', label: 'Personal Training Roster (₹7,000/mo)' },
+  { value: 'Corporate Executive Package', label: 'Corporate Executive Roster' },
+];
+
 export default function TourBookingModal({
   isOpen,
   onClose,
@@ -22,7 +31,7 @@ export default function TourBookingModal({
     phone: '',
     email: '',
     interest: defaultInterest,
-    preferredTime: 'Morning (06:00 - 10:00)',
+    preferredTime: 'Early Morning (06:00 - 08:30)',
     notes: '',
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -190,12 +199,15 @@ export default function TourBookingModal({
                 onChange={(e) => setFormData({ ...formData, interest: e.target.value })}
                 className="w-full px-4 py-3 rounded-xl bg-[#141518] border border-white/15 text-white text-base sm:text-sm transition-colors font-medium"
               >
-                <option value="Private Tour & Walkthrough">Private Tour &amp; Floor Walkthrough</option>
-                <option value="1:1 Consultation with Coach Akshay">1:1 Consultation with Coach Akshay</option>
-                <option value="Annual Membership (₹14,000)">Annual Membership Privilege (₹14,000)</option>
-                <option value="6-Month Signature Membership (₹7,200)">6-Month Signature Membership (₹7,200)</option>
-                <option value="Personal Training Roster (₹7,000/mo)">Personal Training Roster (₹7,000/mo)</option>
-                <option value="Corporate Executive Package">Corporate Executive Roster</option>
+                {formData.interest &&
+                  !PRESET_INTEREST_OPTIONS.some((opt) => opt.value === formData.interest) && (
+                    <option value={formData.interest}>{formData.interest}</option>
+                  )}
+                {PRESET_INTEREST_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
               </select>
             </div>
 

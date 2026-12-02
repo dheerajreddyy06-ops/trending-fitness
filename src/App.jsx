@@ -194,7 +194,7 @@ export default function App() {
       <div ref={siteRef} className="site-wrapper">
         {/* Global Navigation Landmark */}
         <Navbar
-          onOpenTourModal={() => handleOpenTour('Private Tour & Walkthrough')}
+          onOpenTourModal={(interest) => handleOpenTour(interest || 'Private Tour & Walkthrough')}
           currentPage={currentPage}
           onNavigate={handleNavigate}
           onScrollTo={handleScrollTo}
@@ -205,14 +205,14 @@ export default function App() {
           {currentPage === 'home' && (
             <>
               <Hero
-                onOpenTourModal={() => handleOpenTour('Founding Member Invitation')}
+                onOpenTourModal={(interest) => handleOpenTour(interest || 'Founding Member Invitation')}
                 onScrollTo={handleScrollTo}
                 onNavigate={handleNavigate}
               />
 
               <Philosophy />
 
-              <FacilitiesBento onOpenTourModal={() => handleOpenTour('Facilities Exploration')} />
+              <FacilitiesBento onOpenTourModal={(interest) => handleOpenTour(interest || 'Facilities Exploration')} />
 
               <TrainersDirectory onSelectCoach={handleSelectCoach} />
 
@@ -266,7 +266,7 @@ export default function App() {
 
         {/* Global Footer Landmark */}
         <Footer
-          onOpenTourModal={() => handleOpenTour('Private Club Tour')}
+          onOpenTourModal={(interest) => handleOpenTour(interest || 'Private Club Tour')}
           onNavigate={handleNavigate}
           onScrollTo={handleScrollTo}
         />
