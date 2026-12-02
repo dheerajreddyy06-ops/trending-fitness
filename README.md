@@ -1,30 +1,30 @@
 # TRENDING FITNESS
 
-High performance athletic training club website for **Trending Fitness** (`2nd Floor, Rajput Haveli, X’ Roads, Chevella Road, Opp. Lotus Temple/Kamaldham Mandir, Himayatnagar, Moinabad, Telangana – 500075, India`).
+High performance athletic training club website for **Trending Fitness** (`2nd Floor, Rajput Haveli, X' Roads, Chevella Road, Opp. Lotus Temple/Kamaldham Mandir, Himayatnagar, Moinabad, Telangana - 500075, India`).
+
+Live site: https://trending-fitness.vercel.app/
 
 ## Tech Stack
 - React 18 + Vite 5 + Tailwind CSS + GSAP ScrollTrigger
-- Built output (`dist/`) served via hardened Node.js server ([server.js](./server.js))
+- Hosted statically on Vercel via [vercel.json](./vercel.json) with security headers, CSP, SPA rewrites, and cache rules
 
 ## Project Structure
 - `src/App.jsx` — Clean path/hash router, route metadata, lazy chunk boundaries, and layout landmarks
-- `src/components/layout/` — Global `Navbar.jsx` and `Footer.jsx`
+- `src/components/layout/` — Global `Navbar.jsx` (with top-layer mobile navigation drawer) and `Footer.jsx`
 - `src/components/sections/` — Homepage sections (`Hero`, `Philosophy`, `FacilitiesBento`, `TrainersDirectory`, `HomeTransformationsPreview`, `ScheduleExplorer`, `MembershipTiers`, `Testimonials`)
 - `src/components/pages/` — Lazy-loaded views (`TransformationsPage`, `AboutTrainerPage`)
 - `src/components/modals/` — Top-layer dialogs (`TourBookingModal`, `ClassBookingModal`, `TransformationLightbox`)
 - `src/components/ui/` — Shared primitives (`NativeDialog`, `TransformationCard`)
-- `src/data/clubData.js` — Club hours, pricing tiers, schedule, transformations, and Coach Akshay profile
-- `src/utils/` — `gsapMotion.js` choreography and `inquiryTransport.js`
-- `public/images/` — Optimized `.webp` assets (`26` files) alongside `favicon.svg`, `robots.txt`, and `sitemap.xml`
+- `src/data/clubData.js` — Club hours, pricing tiers, schedule, facilities, transformations, and Coach Akshay profile
+- `src/utils/` — `gsapMotion.js` ScrollTrigger choreography and `inquiryTransport.js`
+- `public/images/` — Organized media library (`brand/`, `coaches/`, `facilities/`, `hero/`, `pricing/`, `transformations/`)
+- `public/` — Root icons & crawler metadata (`apple-touch-icon.png`, `robots.txt`, `sitemap.xml`)
 - `scripts/prerender-routes.mjs` — Static metadata prerender script for `/transformations` and `/about-trainer`
 
 ## Commands
-- **Development:** `npm run dev` (binds locally at `http://localhost:3000`)
-- **Production Build:** `npm run build` (emits `dist/` without source maps and runs route prerender)
-- **Production Server:** `node server.js` (serves `dist/` with strict CSP, security headers, and path/dotfile protection)
+- **Development:** `npm run dev` (starts local Vite dev server on `http://localhost:3000`)
+- **Production Build:** `npm run build` (bundles `dist/` via Vite and runs `scripts/prerender-routes.mjs`)
+- **Local Preview:** `npm run preview` (serves built `dist/` locally)
 
-## Pre-Deployment Checklist
-- **HTTPS / Reverse Proxy:** Terminate TLS at your host/proxy, redirect HTTP to HTTPS, strip/overwrite incoming `X-Forwarded-*` headers at the proxy edge, and run with `TRUST_PROXY=true` (and `FORCE_HSTS=true` once HTTPS is live).
-- **Public Inquiry Endpoint (`VITE_INQUIRY_WEBHOOK_URL`):** Any `VITE_*` variable is embedded publicly in client JS; never store private API keys or secrets there, enable rate limiting/spam filtering on the endpoint, and allow its origin via `CSP_CONNECT_ORIGINS`.
-- **Canonical Domain:** Set your live origin URLs inside `public/sitemap.xml` and `public/robots.txt` prior to launch.
-
+## Environment Variables
+- **`VITE_INQUIRY_WEBHOOK_URL` (optional):** Unauthenticated public HTTPS form webhook URL; when unset, Tour, Class, and Dispatch forms open WhatsApp (`+91 7032939819`) or email (`angallaakshay@gmail.com`) directly in the browser. Never store secrets in `VITE_*` variables.

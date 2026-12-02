@@ -337,43 +337,9 @@
 }
 
 /* ==========================================================================
-   BACKWARD-COMPATIBLE UTILITIES & WCAG CONTRAST NORMALIZATION
+   WCAG CONTRAST NORMALIZATION ON DARK SURFACES
    ========================================================================== */
 @layer utilities {
-
-  .bg-lime,
-  .bg-lime-electric {
-    background-color: var(--brand-accent);
-  }
-
-  .bg-obsidian {
-    background-color: var(--surface-canvas);
-  }
-
-  .bg-obsidian-deep {
-    background-color: var(--surface-canvas-deep);
-  }
-
-  .bg-carbon {
-    background-color: var(--surface-elevated);
-  }
-
-  .text-lime {
-    color: var(--brand-accent);
-  }
-
-  .text-obsidian {
-    color: var(--surface-canvas);
-  }
-
-  .border-lime {
-    border-color: var(--brand-accent);
-  }
-
-  .border-obsidian {
-    border-color: var(--surface-canvas);
-  }
-
   /* Boost low-alpha muted text on dark surfaces to guarantee >= 4.5:1 WCAG AA */
   :is(section, footer, dialog, .fixed) .text-white\/40,
   :is(section, footer, dialog, .fixed) .text-white\/50 {
@@ -391,11 +357,7 @@
 h1,
 h2,
 .headline-group h1,
-.hero .start-button,
-.brand-badge>div:last-child>span:first-child,
-.btn-display,
-.stat-value,
-.badge-display {
+.hero .start-button {
   font-family: var(--font-heading);
 }
 

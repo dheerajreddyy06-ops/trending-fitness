@@ -7,8 +7,8 @@ const HERO_FLOORS = [
     shortLabel: '01 Strength',
     badge: 'Zone 01 • Strength Floor',
     caption: '45° Plate-Loaded Leg Press, Racks & Strength Walls',
-    src: '/images/hero-club-strength-v3.webp',
-    mobSrc: '/images/hero-club-strength-v3-mob.webp',
+    src: '/images/hero/hero-club-strength-v3.webp',
+    mobSrc: '/images/hero/hero-club-strength-v3-mob.webp',
     alt: 'Trending Fitness strength floor featuring plate-loaded leg press, strength murals, and barbell stations',
   },
   {
@@ -16,8 +16,8 @@ const HERO_FLOORS = [
     shortLabel: '02 Turf Deck',
     badge: 'Zone 03 • Conditioning Deck',
     caption: 'Green Sprint Turf Track, Dual Racks & Chevella Rd View',
-    src: '/images/hero-club-turf-v3.webp',
-    mobSrc: '/images/hero-club-turf-v3-mob.webp',
+    src: '/images/hero/hero-club-turf-v3.webp',
+    mobSrc: '/images/hero/hero-club-turf-v3-mob.webp',
     alt: 'Trending Fitness conditioning deck with green sprint turf track, Smith racks, and panoramic windows',
   },
 ];
@@ -62,21 +62,21 @@ export default function Hero({ onOpenTourModal, onScrollTo, onNavigate }) {
             >
               <div className="avatars">
                 <img
-                  src="/images/avatar-athlete-1.webp"
+                  src="/images/hero/avatar-athlete-1.webp"
                   alt="Member transformation result 1"
                   width="34"
                   height="34"
                   decoding="async"
                 />
                 <img
-                  src="/images/avatar-athlete-2.webp"
+                  src="/images/hero/avatar-athlete-2.webp"
                   alt="Member transformation result 2"
                   width="34"
                   height="34"
                   decoding="async"
                 />
                 <img
-                  src="/images/avatar-athlete-3.webp"
+                  src="/images/hero/avatar-athlete-3.webp"
                   alt="Member transformation result 3"
                   width="34"
                   height="34"
@@ -186,7 +186,7 @@ export default function Hero({ onOpenTourModal, onScrollTo, onNavigate }) {
             title="Barbell & Power Platform"
           >
             <img
-              src="/images/hero-deadlift.webp"
+              src="/images/hero/hero-deadlift.webp"
               alt="Athlete deadlifting on barbell platform"
               width="560"
               height="373"
@@ -202,7 +202,7 @@ export default function Hero({ onOpenTourModal, onScrollTo, onNavigate }) {
             title="Plyometrics & Conditioning Floor"
           >
             <img
-              src="/images/hero-boxjump.webp"
+              src="/images/hero/hero-boxjump.webp"
               alt="Athlete performing explosive box jump"
               width="420"
               height="629"
