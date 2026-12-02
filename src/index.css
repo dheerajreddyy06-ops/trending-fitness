@@ -1145,6 +1145,7 @@ textarea::placeholder {
 
   .hero-left {
     width: 100%;
+    padding-top: 0;
   }
 
   .headline-group {
