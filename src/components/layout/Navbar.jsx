@@ -122,24 +122,30 @@ export default function Navbar({ onOpenTourModal, currentPage = 'home', onNaviga
           <Calendar className="w-4 h-4" aria-hidden="true" />
         </button>
 
-        {/* Brand: Neon-Lime Rounded Badge */}
+        {/* Brand: Official Crest + Wordmark Lockup */}
         <a
           href="/"
           onClick={(e) => handleLinkClick(e, { id: 'home', isPage: true })}
           className="brand-badge"
           aria-label="Trending Fitness Home"
         >
-          <div className="w-7 h-7 rounded-lg bg-black text-[#D7FF36] flex items-center justify-center font-black text-xs italic tracking-tighter shadow-sm shrink-0">
-            TF
-          </div>
-          <div className="flex flex-col leading-none min-w-0">
-            <span className="font-display font-black text-sm sm:text-base tracking-tight text-[#080808] uppercase italic leading-none whitespace-nowrap">
-              TRENDING FITNESS
-            </span>
-            <span className="font-sans text-[9px] sm:text-[10px] uppercase tracking-[0.16em] font-extrabold text-[#080808]/80 mt-0.5 whitespace-nowrap">
-              TRAINING CLUB
-            </span>
-          </div>
+          <img
+            src="/images/brand/trending-fitness-crest.webp"
+            alt=""
+            aria-hidden="true"
+            width="595"
+            height="404"
+            decoding="async"
+            className="brand-crest"
+          />
+          <img
+            src="/images/brand/trending-fitness-wordmark-compact.webp"
+            alt="Trending Fitness"
+            width="972"
+            height="172"
+            decoding="async"
+            className="brand-wordmark"
+          />
         </a>
 
         {/* Center: Navigation Capsule Dock (Desktop) */}
@@ -204,13 +210,26 @@ export default function Navbar({ onOpenTourModal, currentPage = 'home', onNaviga
       >
         <div id="mobile-nav-drawer" className="flex flex-col justify-between min-h-full gap-6">
           <div>
-            <div className="flex items-center justify-between pb-5 border-b border-white/15">
-              <span
-                id={drawerTitleId}
-                className="font-display font-black text-2xl tracking-tight text-[#D7FF36] uppercase italic"
-              >
-                TRENDING FITNESS
-              </span>
+            <div className="flex items-center justify-between gap-3 pb-5 border-b border-white/15">
+              <div id={drawerTitleId} className="flex items-center gap-2.5 min-w-0">
+                <img
+                  src="/images/brand/trending-fitness-crest.webp"
+                  alt=""
+                  aria-hidden="true"
+                  width="595"
+                  height="404"
+                  decoding="async"
+                  className="h-9 w-auto shrink-0"
+                />
+                <img
+                  src="/images/brand/trending-fitness-wordmark.webp"
+                  alt="Trending Fitness — Stronger Today, Better Tomorrow"
+                  width="972"
+                  height="208"
+                  decoding="async"
+                  className="h-8 w-auto min-w-0 object-contain"
+                />
+              </div>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}

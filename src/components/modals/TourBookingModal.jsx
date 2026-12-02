@@ -118,9 +118,20 @@ export default function TourBookingModal({
       {!isSubmitted ? (
         <div className="space-y-6">
           <div>
-            <span className="inline-block px-3.5 py-1 rounded-full bg-[#D7FF36] text-[#080808] text-xs font-extrabold uppercase tracking-wider border border-black/10">
-              Private Consultation Inquiry
-            </span>
+            <div className="flex flex-wrap items-center gap-2 pr-12">
+              <img
+                src="/images/brand/trending-fitness-crest.webp"
+                alt=""
+                aria-hidden="true"
+                width="595"
+                height="404"
+                decoding="async"
+                className="h-6 sm:h-7 w-auto shrink-0"
+              />
+              <span className="inline-block px-3 py-1 rounded-full bg-[#D7FF36] text-[#080808] text-[10px] sm:text-xs font-extrabold uppercase tracking-wider border border-black/10 whitespace-nowrap">
+                Private Consultation Inquiry
+              </span>
+            </div>
             <h2
               id={titleId}
               className="font-display font-black text-3xl sm:text-4xl text-white uppercase tracking-tight mt-2 pr-10"

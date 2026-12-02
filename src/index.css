@@ -33,14 +33,22 @@
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   /* Spacing Scale (8px Grid Rhythm) */
-  --space-1: 0.25rem;  /* 4px */
-  --space-2: 0.5rem;   /* 8px */
-  --space-3: 1rem;     /* 16px */
-  --space-4: 1.5rem;   /* 24px */
-  --space-5: 2rem;     /* 32px */
-  --space-6: 3rem;     /* 48px */
-  --space-7: 4rem;     /* 64px */
-  --space-8: 6rem;     /* 96px */
+  --space-1: 0.25rem;
+  /* 4px */
+  --space-2: 0.5rem;
+  /* 8px */
+  --space-3: 1rem;
+  /* 16px */
+  --space-4: 1.5rem;
+  /* 24px */
+  --space-5: 2rem;
+  /* 32px */
+  --space-6: 3rem;
+  /* 48px */
+  --space-7: 4rem;
+  /* 64px */
+  --space-8: 6rem;
+  /* 96px */
 
   /* Radii */
   --radius-xs: 8px;
@@ -153,7 +161,7 @@
   }
 
   /* Contextual Focus Ring inside Neon-Lime & White Interactive Surfaces */
-  :where(.hero, .navigation, .brand-badge) :where(a, button, [tabindex]):focus-visible,
+  :where(.hero, .navigation) :where(a, button, [tabindex]):focus-visible,
   :where(.search-icon, .join-button):focus-visible {
     outline: 2px solid var(--ring-focus-light);
     outline-offset: 3px;
@@ -258,11 +266,9 @@
     block-size: var(--slider-track-size);
     border: 0;
     border-radius: var(--slider-track-radius);
-    background: linear-gradient(
-      var(--slider-direction),
-      var(--slider-fill-color) var(--slider-progress),
-      var(--slider-track-color) var(--slider-progress)
-    );
+    background: linear-gradient(var(--slider-direction),
+        var(--slider-fill-color) var(--slider-progress),
+        var(--slider-track-color) var(--slider-progress));
   }
 
   input[type="range"].tf-slider::-webkit-slider-thumb {
@@ -334,6 +340,7 @@
    BACKWARD-COMPATIBLE UTILITIES & WCAG CONTRAST NORMALIZATION
    ========================================================================== */
 @layer utilities {
+
   .bg-lime,
   .bg-lime-electric {
     background-color: var(--brand-accent);
@@ -381,17 +388,20 @@
 /* ==========================================================================
    TYPOGRAPHY HIERARCHY (CONDENSED DISPLAY HEADLINES + SANS UI COPY)
    ========================================================================== */
-h1, h2,
+h1,
+h2,
 .headline-group h1,
 .hero .start-button,
-.brand-badge > div:last-child > span:first-child,
+.brand-badge>div:last-child>span:first-child,
 .btn-display,
 .stat-value,
 .badge-display {
   font-family: var(--font-heading);
 }
 
-h1, h2, h3 {
+h1,
+h2,
+h3 {
   letter-spacing: -0.02em;
   text-transform: uppercase;
   text-wrap: balance;
@@ -403,7 +413,9 @@ h1, h2, h3 {
   letter-spacing: -0.015em;
 }
 
-h4, h5, h6 {
+h4,
+h5,
+h6 {
   font-family: var(--font-body);
   letter-spacing: 0.02em;
   text-wrap: balance;
@@ -415,7 +427,8 @@ footer h2 {
   letter-spacing: 0.1em !important;
 }
 
-p, blockquote {
+p,
+blockquote {
   text-wrap: pretty;
 }
 
@@ -507,26 +520,42 @@ p, blockquote {
 }
 
 .brand-badge {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  background: var(--brand-accent);
-  color: var(--text-on-lime);
-  padding: 7px 16px;
-  border-radius: 20px;
+  gap: 9px;
+  background: var(--palette-obsidian-950);
+  color: var(--color-white);
+  padding: 6px 12px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(215, 255, 54, 0.42);
   text-decoration: none;
-  box-shadow: var(--shadow-lime-glow);
+  box-shadow: 0 4px 18px rgba(215, 255, 54, 0.12);
   transition:
     transform var(--duration-fast) var(--ease-athletic),
-    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
     box-shadow var(--duration-fast) ease;
   flex-shrink: 0;
+  min-width: 0;
+}
+
+.brand-crest {
+  height: 28px;
+  width: auto;
+  flex-shrink: 0;
+  display: block;
+}
+
+.brand-wordmark {
+  height: 22px;
+  width: auto;
+  min-width: 0;
+  display: block;
 }
 
 .brand-badge:hover {
-  transform: translateY(-1px) scale(1.03);
-  background: var(--brand-accent-hover);
-  box-shadow: 0 10px 28px rgba(215, 255, 54, 0.42);
+  transform: translateY(-1px) scale(1.02);
+  border-color: var(--brand-accent);
+  box-shadow: 0 8px 24px rgba(215, 255, 54, 0.24);
 }
 
 .brand-badge:active {
@@ -987,7 +1016,7 @@ p, blockquote {
   transform: scale(0.97);
 }
 
-.start-button > span:first-child {
+.start-button>span:first-child {
   flex: 1;
   text-align: center;
   letter-spacing: 0.06em;
@@ -1021,13 +1050,13 @@ p, blockquote {
 }
 
 /* Scroll-Synchronized Active Philosophy Pillar State */
-#philosophy .lg\:col-span-7 > div.is-pillar-active {
+#philosophy .lg\:col-span-7>div.is-pillar-active {
   border-color: var(--border-accent);
   background-color: #181B20;
   box-shadow: var(--shadow-card-hover);
 }
 
-#philosophy .lg\:col-span-7 > div.is-pillar-active .font-display:first-child {
+#philosophy .lg\:col-span-7>div.is-pillar-active .font-display:first-child {
   color: var(--brand-accent);
 }
 
@@ -1042,17 +1071,17 @@ p, blockquote {
 }
 
 /* Elevated Interactive Cards & Touch Fallback */
-#facilities .grid > div,
-#membership .grid > div,
-#trainers .max-w-4xl > div {
+#facilities .grid>div,
+#membership .grid>div,
+#trainers .max-w-4xl>div {
   transition:
     transform var(--duration-base) var(--ease-editorial),
     border-color var(--duration-base) ease,
     box-shadow var(--duration-base) var(--ease-editorial);
 }
 
-#facilities .grid > div:hover,
-#membership .grid > div:hover {
+#facilities .grid>div:hover,
+#membership .grid>div:hover {
   box-shadow: var(--shadow-card-hover);
 }
 
@@ -1107,7 +1136,7 @@ textarea::placeholder {
   }
 }
 
-@media (max-width: 1119px) {
+@media (max-width: 1160px) {
   .navigation {
     display: none;
   }
@@ -1159,7 +1188,6 @@ textarea::placeholder {
 
   .hero-left {
     width: 100%;
-    padding-top: 0;
   }
 
   .headline-group {
@@ -1311,11 +1339,19 @@ textarea::placeholder {
   }
 
   .brand-badge {
-    padding: 6px 12px;
-    gap: 8px;
+    padding: 5px 10px;
+    gap: 7px;
     min-width: 0;
     flex-shrink: 1;
-    border-radius: 16px;
+    border-radius: 15px;
+  }
+
+  .brand-crest {
+    height: 25px;
+  }
+
+  .brand-wordmark {
+    height: 19px;
   }
 }
 
@@ -1326,8 +1362,17 @@ textarea::placeholder {
   }
 
   .brand-badge {
-    padding: 5px 10px;
-    gap: 7px;
+    padding: 4px 8px;
+    gap: 6px;
+    border-radius: 14px;
+  }
+
+  .brand-crest {
+    height: 22px;
+  }
+
+  .brand-wordmark {
+    height: 17px;
   }
 
   .join-button {

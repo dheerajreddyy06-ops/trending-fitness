@@ -93,14 +93,28 @@ export default function Footer({ onOpenTourModal, onNavigate, onScrollTo }) {
             <button
               type="button"
               onClick={() => handleNavClick('home')}
-              className="flex items-center gap-3 text-left group"
+              aria-label="Trending Fitness Home"
+              className="inline-flex items-center gap-3 text-left group min-h-11 py-1"
             >
-              <span className="w-10 h-10 rounded-xl flex items-center justify-center font-display font-black text-base shadow-md bg-[#D7FF36] text-[#080808]">
-                TF
-              </span>
-              <span className="font-display font-black text-2xl tracking-tight text-[#D7FF36] group-hover:text-white transition-colors uppercase italic">
-                {CLUB_INFO.name}
-              </span>
+              <img
+                src="/images/brand/trending-fitness-crest.webp"
+                alt=""
+                aria-hidden="true"
+                width="595"
+                height="404"
+                loading="lazy"
+                decoding="async"
+                className="h-11 sm:h-12 w-auto shrink-0"
+              />
+              <img
+                src="/images/brand/trending-fitness-wordmark.webp"
+                alt="Trending Fitness — Stronger Today, Better Tomorrow"
+                width="972"
+                height="208"
+                loading="lazy"
+                decoding="async"
+                className="h-10 sm:h-12 w-auto max-w-[230px] sm:max-w-[260px] object-contain"
+              />
             </button>
 
             <p className="font-normal text-sm leading-relaxed max-w-sm text-white/75">
