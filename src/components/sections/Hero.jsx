@@ -88,10 +88,10 @@ export default function Hero({ onOpenTourModal, onScrollTo, onNavigate }) {
         {/* Right Column: Dominant Vertical Battle-Ropes LCP Hero Image */}
         <div className="hero-image">
           <img
-            src="/images/hero-club-entrance.webp"
-            alt="Trending Fitness Training Club branded glass entrance and reception lobby"
-            width="1024"
-            height="640"
+            src="/images/facilities/zone-1-strength-floor.webp"
+            alt="Trending Fitness strength floor featuring 45-degree leg press, Olympic barbells, and athletic training walls"
+            width="1000"
+            height="625"
             fetchpriority="high"
             decoding="sync"
           />
