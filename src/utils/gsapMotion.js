@@ -87,8 +87,7 @@ function setupHomeHeroMotion(root, isDesktop) {
   const subTitle = hero.querySelector('.hero-text-block h2');
   const subCopy = hero.querySelector('.hero-text-block p');
   const avatarsRow = hero.querySelector('.hero-avatars-row');
-  const heroFrame = hero.querySelector('.hero-image');
-  const heroImg = hero.querySelector('.hero-image img');
+  const heroImg = hero.querySelector('.hero-showcase-media img, .hero-image img');
   const galleryCards = hero.querySelectorAll('.gallery-card');
   const badgeControls = hero.querySelectorAll('.gallery-expand, .gallery-arrow, .start-button');
 

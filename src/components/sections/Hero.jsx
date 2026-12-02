@@ -1,7 +1,31 @@
-import React from 'react';
-import { Award } from 'lucide-react';
+import React, { useState } from 'react';
+import { Award, MapPin, ArrowUpRight } from 'lucide-react';
+
+const HERO_FLOORS = [
+  {
+    id: 'strength',
+    shortLabel: '01 Strength',
+    badge: 'Zone 01 • Strength Floor',
+    caption: '45° Plate-Loaded Leg Press, Racks & Strength Walls',
+    src: '/images/hero-club-strength-v3.webp',
+    mobSrc: '/images/hero-club-strength-v3-mob.webp',
+    alt: 'Trending Fitness strength floor featuring plate-loaded leg press, strength murals, and barbell stations',
+  },
+  {
+    id: 'turf',
+    shortLabel: '02 Turf Deck',
+    badge: 'Zone 03 • Conditioning Deck',
+    caption: 'Green Sprint Turf Track, Dual Racks & Chevella Rd View',
+    src: '/images/hero-club-turf-v3.webp',
+    mobSrc: '/images/hero-club-turf-v3-mob.webp',
+    alt: 'Trending Fitness conditioning deck with green sprint turf track, Smith racks, and panoramic windows',
+  },
+];
 
 export default function Hero({ onOpenTourModal, onScrollTo, onNavigate }) {
+  const [activeFloorIdx, setActiveFloorIdx] = useState(0);
+  const activeFloor = HERO_FLOORS[activeFloorIdx];
+
   return (
     <section className="hero" id="home">
       <div className="hero-content">
@@ -85,19 +109,70 @@ export default function Hero({ onOpenTourModal, onScrollTo, onNavigate }) {
           <span className="play-icon" aria-hidden="true">▶</span>
         </button>
 
-        {/* Right Column: Dominant Widescreen 3:2 Gym Floor Showcase */}
-        <div className="hero-image">
-          <img
-            src="/images/hero-strength-floor.webp"
-            srcSet="/images/hero-strength-mobile.webp 570w, /images/hero-strength-floor.webp 840w"
-            sizes="(max-width: 900px) 92vw, 51vw"
-            alt="Trending Fitness strength floor featuring plate-loaded leg press, strength murals, and barbell stations"
-            width="840"
-            height="560"
-            fetchpriority="high"
-            loading="eager"
-            decoding="async"
-          />
+        {/* Right Column: Obsidian-Framed Widescreen 3:2 Gym Showcase */}
+        <div className="hero-showcase">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 px-1">
+            <div className="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-widest text-white/75 min-w-0">
+              <MapPin className="w-3.5 h-3.5 text-[#D7FF36] shrink-0" aria-hidden="true" />
+              <span className="truncate">Rajput Haveli • Moinabad</span>
+            </div>
+
+            <div className="flex items-center gap-1.5" role="group" aria-label="Switch gym floor view">
+              {HERO_FLOORS.map((floor, idx) => {
+                const isSelected = idx === activeFloorIdx;
+                return (
+                  <button
+                    key={floor.id}
+                    type="button"
+                    onClick={() => setActiveFloorIdx(idx)}
+                    aria-pressed={isSelected}
+                    className={`min-h-9 px-3 py-1.5 rounded-full text-[11px] font-black uppercase tracking-wider transition-colors cursor-pointer whitespace-nowrap ${
+                      isSelected
+                        ? 'bg-[#D7FF36] text-[#080808]'
+                        : 'bg-white/10 text-white/80 hover:bg-white/20 hover:text-white'
+                    }`}
+                  >
+                    {floor.shortLabel}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="hero-showcase-media">
+            <img
+              key={activeFloor.id}
+              src={activeFloor.src}
+              srcSet={`${activeFloor.mobSrc} 570w, ${activeFloor.src} 840w`}
+              sizes="(max-width: 900px) 90vw, 50vw"
+              alt={activeFloor.alt}
+              width="840"
+              height="560"
+              fetchpriority="high"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-3 px-1">
+            <div className="min-w-0">
+              <span className="block text-[11px] font-black uppercase tracking-widest text-[#D7FF36]">
+                {activeFloor.badge}
+              </span>
+              <span className="block text-xs sm:text-sm font-semibold text-white/85 truncate">
+                {activeFloor.caption}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onScrollTo('facilities')}
+              className="min-h-10 px-4 py-2 rounded-full bg-white/10 hover:bg-[#D7FF36] text-white hover:text-[#080808] border border-white/15 text-xs font-black uppercase tracking-wider transition-colors inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>All 4 Zones</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
         {/* Bottom Left Supporting Cards */}
