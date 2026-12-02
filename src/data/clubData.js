@@ -46,8 +46,8 @@ export const FACILITIES = [
     description: "Heavy 45° plate-loaded leg presses, Olympic barbells, selectorized lower-body stations, and acoustic shock-absorbent flooring built for progressive overload.",
     specs: ["45° Plate-Loaded Leg Press", "Olympic Plates & Barbell Racks", "Selectorized Leg & Strength Stations"],
     image: "/images/facilities/zone-1-strength-floor.webp",
-    imageWidth: 1000,
-    imageHeight: 625,
+    imageWidth: 900,
+    imageHeight: 562,
     imagePosition: "object-[58%_55%]",
     colSpan: "col-span-12 lg:col-span-8",
     badge: "Zone 01"
@@ -69,8 +69,8 @@ export const FACILITIES = [
     description: "Full-length green conditioning turf lane, dual Smith & power racks, cable stations, and treadmill deck framed by panoramic views of Chevella Road.",
     specs: ["Green Sprint & Conditioning Turf", "Dual Smith & Functional Cable Racks", "Panoramic Chevella Road Windows"],
     image: "/images/facilities/zone-3-turf-deck.webp",
-    imageWidth: 1024,
-    imageHeight: 640,
+    imageWidth: 900,
+    imageHeight: 562,
     imagePosition: "object-[42%_50%]",
     colSpan: "col-span-12 lg:col-span-5",
     badge: "Zone 03"

@@ -133,16 +133,16 @@ export default function Navbar({ onOpenTourModal, currentPage = 'home', onNaviga
             src="/images/brand/trending-fitness-crest.webp"
             alt=""
             aria-hidden="true"
-            width="595"
-            height="404"
+            width="240"
+            height="163"
             decoding="async"
             className="brand-crest"
           />
           <img
             src="/images/brand/trending-fitness-wordmark-compact.webp"
             alt="Trending Fitness"
-            width="972"
-            height="172"
+            width="480"
+            height="85"
             decoding="async"
             className="brand-wordmark"
           />
@@ -216,16 +216,17 @@ export default function Navbar({ onOpenTourModal, currentPage = 'home', onNaviga
                   src="/images/brand/trending-fitness-crest.webp"
                   alt=""
                   aria-hidden="true"
-                  width="595"
-                  height="404"
+                  width="240"
+                  height="163"
                   decoding="async"
                   className="h-9 w-auto shrink-0"
                 />
                 <img
                   src="/images/brand/trending-fitness-wordmark.webp"
                   alt="Trending Fitness — Stronger Today, Better Tomorrow"
-                  width="972"
-                  height="208"
+                  width="560"
+                  height="120"
+                  loading="lazy"
                   decoding="async"
                   className="h-8 w-auto min-w-0 object-contain"
                 />

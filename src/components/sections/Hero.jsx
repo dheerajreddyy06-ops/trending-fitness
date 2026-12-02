@@ -85,15 +85,18 @@ export default function Hero({ onOpenTourModal, onScrollTo, onNavigate }) {
           <span className="play-icon" aria-hidden="true">▶</span>
         </button>
 
-        {/* Right Column: Dominant Vertical Battle-Ropes LCP Hero Image */}
+        {/* Right Column: Dominant High-Impact Gym Floor Hero Image */}
         <div className="hero-image">
           <img
-            src="/images/facilities/zone-1-strength-floor.webp"
-            alt="Trending Fitness strength floor featuring 45-degree leg press, Olympic barbells, and athletic training walls"
-            width="1000"
-            height="625"
+            src="/images/hero-strength-floor.webp"
+            srcSet="/images/hero-strength-mobile.webp 520w, /images/hero-strength-floor.webp 720w"
+            sizes="(max-width: 900px) 92vw, 48vw"
+            alt="Trending Fitness strength floor featuring 45-degree leg press, bench, and athletic wall murals"
+            width="720"
+            height="680"
             fetchpriority="high"
-            decoding="sync"
+            loading="eager"
+            decoding="async"
           />
         </div>
 
@@ -110,8 +113,8 @@ export default function Hero({ onOpenTourModal, onScrollTo, onNavigate }) {
             <img
               src="/images/hero-deadlift.webp"
               alt="Athlete deadlifting on barbell platform"
-              width="800"
-              height="533"
+              width="560"
+              height="373"
               decoding="async"
             />
           </button>
@@ -126,8 +129,8 @@ export default function Hero({ onOpenTourModal, onScrollTo, onNavigate }) {
             <img
               src="/images/hero-boxjump.webp"
               alt="Athlete performing explosive box jump"
-              width="534"
-              height="800"
+              width="420"
+              height="629"
               decoding="async"
             />
           </button>

@@ -92,11 +92,11 @@ function setupHomeHeroMotion(root, isDesktop) {
   const galleryCards = hero.querySelectorAll('.gallery-card');
   const badgeControls = hero.querySelectorAll('.gallery-expand, .gallery-arrow, .start-button');
 
-  // Keep LCP headline, hero photo, and primary START CTA at opacity: 1 immediately
+  // Keep LCP headline, hero photo, and primary START CTA immediately settled at 100% scale & opacity
   if (headline) {
     tl.from(headline, {
-      y: 16,
-      duration: isDesktop ? 0.75 : 0.5,
+      y: 12,
+      duration: isDesktop ? 0.65 : 0.45,
       clearProps: 'transform',
     });
   }
@@ -106,39 +106,16 @@ function setupHomeHeroMotion(root, isDesktop) {
     tl.from(
       subTargets,
       {
-        y: 12,
-        duration: 0.55,
-        stagger: 0.08,
+        y: 10,
+        duration: 0.45,
+        stagger: 0.06,
         clearProps: 'transform',
       },
-      '-=0.55'
+      '-=0.45'
     );
   }
 
-  if (heroFrame) {
-    tl.from(
-      heroFrame,
-      {
-        scale: 0.985,
-        duration: 0.75,
-        clearProps: 'transform',
-      },
-      '<'
-    );
-  }
-
-  if (heroImg && isDesktop) {
-    tl.from(
-      heroImg,
-      {
-        scale: 1.06,
-        duration: 0.9,
-        ease: 'power2.out',
-        clearProps: 'transform',
-      },
-      '<'
-    );
-  }
+  // Keep heroFrame & heroImg immediately visible with zero load zoom/pop delay on all devices
 
   if (galleryCards.length) {
     tl.from(
