@@ -88,10 +88,10 @@ export default function Hero({ onOpenTourModal, onScrollTo, onNavigate }) {
         {/* Right Column: Dominant Vertical Battle-Ropes LCP Hero Image */}
         <div className="hero-image">
           <img
-            src="/images/hero-battle-ropes.webp"
-            alt="Trending Fitness athlete training with battle ropes"
-            width="1200"
-            height="802"
+            src="/images/hero-club-entrance.webp"
+            alt="Trending Fitness Training Club branded glass entrance and reception lobby"
+            width="1024"
+            height="640"
             fetchpriority="high"
             decoding="sync"
           />

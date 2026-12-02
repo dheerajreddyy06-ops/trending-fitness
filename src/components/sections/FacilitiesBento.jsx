@@ -96,13 +96,13 @@ export default function FacilitiesBento({ onOpenTourModal }) {
                 <img
                   src={facility.image}
                   alt={facility.title}
-                  width="1200"
-                  height="800"
+                  width={facility.imageWidth || 1200}
+                  height={facility.imageHeight || 800}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                  className={`w-full h-full object-cover ${facility.imagePosition || 'object-center'} group-hover:scale-105 transition-transform duration-500 ease-out`}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/80 to-[#080808]/35" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080808]/95 via-[#080808]/70 to-[#080808]/25" />
               </div>
 
               {/* Floating Top Badge */}
