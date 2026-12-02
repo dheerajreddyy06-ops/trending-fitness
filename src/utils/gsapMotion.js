@@ -223,16 +223,16 @@ function revealSectionHeader(section, triggerSelector = null) {
   const heading = section.querySelector('h2, h1');
   const copy = section.querySelector('p');
 
+  // Keep headings & copy at full visibility (opacity: 1) so rapid touch scrolls or lazy mounts never trap unreadable dark text
   if (heading) {
     gsap.from(heading, {
-      clipPath: 'inset(0% 0% 100% 0%)',
-      y: 28,
-      duration: 0.85,
+      y: 16,
+      duration: 0.55,
       ease: 'power3.out',
-      clearProps: 'clipPath,transform',
+      clearProps: 'transform',
       scrollTrigger: {
         trigger: triggerEl || heading,
-        start: 'top 88%',
+        start: 'top 95%',
         once: true,
       },
     });
@@ -241,15 +241,14 @@ function revealSectionHeader(section, triggerSelector = null) {
   const accents = [badge, copy].filter(Boolean);
   if (accents.length) {
     gsap.from(accents, {
-      y: 18,
-      autoAlpha: 0,
-      duration: 0.65,
-      stagger: 0.1,
+      y: 12,
+      duration: 0.5,
+      stagger: 0.08,
       ease: 'power2.out',
-      clearProps: 'transform,opacity,visibility',
+      clearProps: 'transform',
       scrollTrigger: {
         trigger: triggerEl || accents[0],
-        start: 'top 88%',
+        start: 'top 95%',
         once: true,
       },
     });
@@ -269,15 +268,14 @@ function setupPhilosophyStorytelling(root, isDesktop) {
     const items = [quote, footerMeta].filter(Boolean);
     if (items.length) {
       gsap.from(items, {
-        y: 24,
-        autoAlpha: 0,
-        duration: 0.7,
-        stagger: 0.12,
+        y: 16,
+        duration: 0.55,
+        stagger: 0.1,
         ease: 'power2.out',
-        clearProps: 'transform,opacity,visibility',
+        clearProps: 'transform',
         scrollTrigger: {
           trigger: leftCol,
-          start: 'top 82%',
+          start: 'top 94%',
           once: true,
         },
       });
@@ -329,15 +327,14 @@ function setupFacilitiesMotion(root, isDesktop) {
   const bottomBanner = section.querySelector('.mt-12');
   if (bottomBanner) {
     gsap.from(bottomBanner, {
-      y: 28,
-      scale: 0.98,
-      autoAlpha: 0,
-      duration: 0.75,
+      y: 18,
+      scale: 0.985,
+      duration: 0.55,
       ease: 'power2.out',
-      clearProps: 'transform,opacity,visibility',
+      clearProps: 'transform',
       scrollTrigger: {
         trigger: bottomBanner,
-        start: 'top 90%',
+        start: 'top 95%',
         once: true,
       },
     });
@@ -376,14 +373,13 @@ function setupTransformationsPreviewMotion(root) {
   const ctaBtn = section.querySelector('.flex.flex-col > button');
   if (ctaBtn) {
     gsap.from(ctaBtn, {
-      y: 16,
-      autoAlpha: 0,
-      duration: 0.6,
+      y: 14,
+      duration: 0.5,
       ease: 'power2.out',
-      clearProps: 'transform,opacity,visibility',
+      clearProps: 'transform',
       scrollTrigger: {
         trigger: ctaBtn,
-        start: 'top 90%',
+        start: 'top 95%',
         once: true,
       },
     });
@@ -414,14 +410,13 @@ function setupScheduleHeaderMotion(root) {
   const controls = section.querySelector('.space-y-6.mb-12');
   if (controls) {
     gsap.from(controls, {
-      y: 20,
-      autoAlpha: 0,
-      duration: 0.65,
+      y: 16,
+      duration: 0.55,
       ease: 'power2.out',
-      clearProps: 'transform,opacity,visibility',
+      clearProps: 'transform',
       scrollTrigger: {
         trigger: controls,
-        start: 'top 88%',
+        start: 'top 95%',
         once: true,
       },
     });
@@ -454,15 +449,14 @@ function setupMembershipMotion(root, isDesktop) {
   const ptBanner = section.querySelector('.rounded-\\[36px\\]');
   if (ptBanner) {
     gsap.from(ptBanner, {
-      y: 34,
-      scale: 0.98,
-      autoAlpha: 0,
-      duration: 0.8,
+      y: 20,
+      scale: 0.985,
+      duration: 0.6,
       ease: 'power3.out',
-      clearProps: 'transform,opacity,visibility',
+      clearProps: 'transform',
       scrollTrigger: {
         trigger: ptBanner,
-        start: 'top 88%',
+        start: 'top 95%',
         once: true,
       },
     });
@@ -497,15 +491,14 @@ function setupTestimonialsMotion(root) {
   const items = [controlsRow, bottomCta].filter(Boolean);
   if (items.length) {
     gsap.from(items, {
-      y: 22,
-      autoAlpha: 0,
-      duration: 0.65,
-      stagger: 0.12,
+      y: 16,
+      duration: 0.55,
+      stagger: 0.1,
       ease: 'power2.out',
-      clearProps: 'transform,opacity,visibility',
+      clearProps: 'transform',
       scrollTrigger: {
         trigger: controlsRow || bottomCta,
-        start: 'top 90%',
+        start: 'top 95%',
         once: true,
       },
     });
@@ -519,24 +512,22 @@ function setupSubpageMotion(root) {
       revealSectionHeader(sec);
     }
 
-    // Stagger pure HTML card grids on AboutTrainerPage & TransformationsPage (excluding Framer Motion filter grids)
+    // Animate each card cleanly on entry without hiding it at opacity: 0 before trigger
     const pureCards = sec.querySelectorAll('.md\\:grid-cols-2 > div, .lg\\:grid-cols-4 > div');
-    if (pureCards.length) {
-      gsap.from(pureCards, {
-        y: 28,
-        scale: 0.97,
-        autoAlpha: 0,
-        duration: 0.65,
-        stagger: 0.08,
+    pureCards.forEach((card) => {
+      gsap.from(card, {
+        y: 16,
+        scale: 0.985,
+        duration: 0.5,
         ease: 'power2.out',
-        clearProps: 'transform,opacity,visibility',
+        clearProps: 'transform',
         scrollTrigger: {
-          trigger: pureCards[0].parentElement,
-          start: 'top 86%',
+          trigger: card,
+          start: 'top 96%',
           once: true,
         },
       });
-    }
+    });
   });
 }
 
@@ -547,15 +538,14 @@ function setupFooterMotion(root) {
   const cols = footer.querySelectorAll('.grid > div');
   if (cols.length) {
     gsap.from(cols, {
-      y: 24,
-      autoAlpha: 0,
-      duration: 0.7,
-      stagger: 0.09,
+      y: 16,
+      duration: 0.55,
+      stagger: 0.08,
       ease: 'power2.out',
-      clearProps: 'transform,opacity,visibility',
+      clearProps: 'transform',
       scrollTrigger: {
         trigger: footer,
-        start: 'top 90%',
+        start: 'top 95%',
         once: true,
       },
     });
@@ -564,14 +554,13 @@ function setupFooterMotion(root) {
   const legalRow = footer.querySelector('.pt-8');
   if (legalRow) {
     gsap.from(legalRow, {
-      autoAlpha: 0,
-      y: 12,
-      duration: 0.55,
+      y: 10,
+      duration: 0.45,
       ease: 'power2.out',
-      clearProps: 'transform,opacity,visibility',
+      clearProps: 'transform',
       scrollTrigger: {
         trigger: legalRow,
-        start: 'top 95%',
+        start: 'top 98%',
         once: true,
       },
     });

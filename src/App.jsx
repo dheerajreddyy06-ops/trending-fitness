@@ -88,7 +88,7 @@ export default function App() {
     const syncFromLocation = () => {
       const next = resolvePageFromLocation();
       setCurrentPage(next);
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     };
 
     syncFromLocation();
@@ -129,8 +129,8 @@ export default function App() {
     if (window.location.pathname !== nextPath || window.location.hash) {
       window.history.pushState(null, '', nextPath);
     }
-    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+    // Route transitions should land at the top immediately so lazy sections/ScrollTrigger don't settle mid-scroll
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   };
 
   const handleOpenTour = (interest = 'Private Tour & Walkthrough', coach = null) => {

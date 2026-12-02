@@ -225,21 +225,21 @@ export default function AboutTrainerPage({ onOpenTourModal, onNavigate }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
             {coach.philosophyPillars.map((p, i) => (
               <div
                 key={i}
-                className="p-8 rounded-2xl bg-[#141518] border border-white/10 space-y-3 shadow-xl"
+                className="p-6 sm:p-8 rounded-2xl bg-[#141518] border border-white/10 space-y-3 shadow-xl"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-[#D7FF36] text-[#080808] flex items-center justify-center font-display font-black text-base shadow-sm">
+                  <div className="w-9 h-9 rounded-lg bg-[#D7FF36] text-[#080808] flex items-center justify-center font-display font-black text-base shadow-sm shrink-0">
                     0{i + 1}
                   </div>
                   <h3 className="font-display font-black text-2xl text-white uppercase tracking-tight">
                     {p.title}
                   </h3>
                 </div>
-                <p className="text-sm text-white/70 leading-relaxed font-medium pl-12">
+                <p className="text-sm text-white/75 leading-relaxed font-medium sm:pl-12">
                   {p.desc}
                 </p>
               </div>
